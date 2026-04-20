@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyoso-Inspired Creative Dashboard Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // #region agent log
+    fetch("http://127.0.0.1:7628/ingest/a7c35f6c-7b7b-40da-910d-2b847db02872", { method: "POST", headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "8b1b17" }, body: JSON.stringify({ sessionId: "8b1b17", runId: "initial", hypothesisId: "H6", location: "index.html:12", message: "inline_head_script_executed", data: { path: window.location.pathname, contentTypeHint: document.contentType || "unknown" }, timestamp: Date.now() }) }).catch(() => {});
+    window.addEventListener("load", () => {
+      fetch("http://127.0.0.1:7628/ingest/a7c35f6c-7b7b-40da-910d-2b847db02872", { method: "POST", headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "8b1b17" }, body: JSON.stringify({ sessionId: "8b1b17", runId: "initial", hypothesisId: "H7", location: "index.html:14", message: "window_loaded", data: { stylesheetCount: document.styleSheets.length, title: document.title }, timestamp: Date.now() }) }).catch(() => {});
+    });
+    // #endregion
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>Kyoso Creative Dashboard</h1>
+          <p>Prototype: AI workflow puzzle system</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="chip-btn">Add Text</button>
+        <button class="chip-btn">Add Shape</button>
+        <button class="chip-btn">Import Asset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-panel">
+        <section class="panel-card">
+          <h2>Project Folders</h2>
+          <ul class="folder-list">
+            <li class="folder-item active">Q2 Campaign / Toronto</li>
+            <li class="folder-item">Brand Sprint / Coffee Story</li>
+            <li class="folder-item">AI Trend Remix Lab</li>
+            <li class="folder-item">Kyoso Exploration Deck</li>
+          </ul>
+        </section>
+
+        <section class="panel-card">
+          <h2>AI Agent Chat</h2>
+          <div class="mini-chat">
+            <p class="agent-msg">I can help build visuals, video, and publishing bundles.</p>
+            <p class="user-msg">Generate 3 moodboard directions for this brief.</p>
+            <p class="agent-msg">Done. Select a puzzle to continue workflow.</p>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" placeholder="Ask your creative agent...">
+            <button>Send</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="puzzle-zone">
+        <div class="puzzle-grid">
+          <button class="puzzle-tile piece-a active" data-target="briefing" draggable="true">Briefing</button>
+          <button class="puzzle-tile piece-b" data-target="visual" draggable="true">Visual Creation</button>
+          <button class="puzzle-tile piece-c" data-target="video" draggable="true">Video / Production</button>
+          <button class="puzzle-tile piece-d" data-target="delivery" draggable="true">Delivery</button>
+          <button class="puzzle-tile piece-e hobby" data-target="model3d" draggable="true">3D Render Lab</button>
+          <button class="puzzle-tile piece-f hobby" data-target="ar" draggable="true">AR Playground</button>
+        </div>
+
+        <div class="section-stage">
+          <section id="briefing" class="stage-panel active">
+            <h3>Project Briefing Piece</h3>
+            <p>Centralized strategy doc, goals, audience profile, and campaign constraints.</p>
+            <div class="brief-doc">
+              <div>
+                <h4>Project Brief v1.4</h4>
+                <p>Objective: launch a multi-format campaign that blends AI concepting with production-ready output.</p>
+              </div>
+              <button class="primary-btn">Open Project Document</button>
+            </div>
+          </section>
+
+          <section id="visual" class="stage-panel">
+            <h3>Visual Creation Piece</h3>
+            <div class="two-col">
+              <div class="agent-column">
+                <h4>Agent Collaboration</h4>
+                <div class="chat-log">
+                  <p><strong>Agent:</strong> Do you prefer cinematic, editorial, or minimal product style?</p>
+                  <p><strong>You:</strong> Cinematic with warm lighting and lifestyle context.</p>
+                  <p><strong>Agent:</strong> Great, generating variants and style references now.</p>
+                </div>
+              </div>
+              <div class="canvas-column">
+                <h4>Imagery Creation Canvas</h4>
+                <div class="mock-canvas">
+                  <div class="placeholder-card">Prompt Layer</div>
+                  <div class="placeholder-card">Reference Board</div>
+                  <div class="placeholder-card">Generated Output</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="video" class="stage-panel">
+            <h3>Video / Production Piece</h3>
+            <p>Drag clips, text cards, and shape cards into the timeline like an After Effects workflow.</p>
+            <div class="video-canvas">
+              <div class="media-box">Video 01</div>
+              <div class="media-box">Video 02</div>
+              <div class="media-box">Video 03</div>
+            </div>
+            <div class="drag-bank">
+              <div class="draggable-item" draggable="true" data-type="video">Clip A</div>
+              <div class="draggable-item" draggable="true" data-type="video">Clip B</div>
+              <div class="draggable-item" draggable="true" data-type="text">Text Title</div>
+              <div class="draggable-item" draggable="true" data-type="shape">Shape Layer</div>
+            </div>
+            <div class="timeline" id="timeline">
+              <div class="timeline-track" data-slot="1">Drop layer here</div>
+              <div class="timeline-track" data-slot="2">Drop layer here</div>
+              <div class="timeline-track" data-slot="3">Drop layer here</div>
+            </div>
+          </section>
+
+          <section id="delivery" class="stage-panel">
+            <h3>Delivery Piece</h3>
+            <div class="delivery-layout">
+              <div class="ready-assets">
+                <h4>Ready To Post</h4>
+                <label><input type="checkbox" checked> Product Hero Reel</label>
+                <label><input type="checkbox"> TikTok Story Cut</label>
+                <label><input type="checkbox" checked> Instagram Carousel Set</label>
+                <label><input type="checkbox"> Brand Teaser Loop</label>
+              </div>
+              <div class="export-panel">
+                <h4>Export Setup</h4>
+                <label>Resolution
+                  <select>
+                    <option>1920 x 1080</option>
+                    <option>1080 x 1350</option>
+                    <option>1080 x 1920</option>
+                  </select>
+                </label>
+                <label>Platforms
+                  <select>
+                    <option>Instagram + TikTok</option>
+                    <option>YouTube + LinkedIn</option>
+                    <option>Meta Ads + Shorts</option>
+                  </select>
+                </label>
+                <button class="primary-btn">Export Selected</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="model3d" class="stage-panel">
+            <h3>3D Render Hobby Piece</h3>
+            <p>Add objects to your scene and orbit in preview mode.</p>
+            <div class="hobby-canvas">
+              <div class="object-chip">+ Chair Model</div>
+              <div class="object-chip">+ Product Bottle</div>
+              <div class="object-chip">+ Lighting Rig</div>
+              <div class="object-view">3D Viewport Preview</div>
+            </div>
+          </section>
+
+          <section id="ar" class="stage-panel">
+            <h3>AR Hobby Piece</h3>
+            <p>Drag a book model and visuals into a forest scene to test AR concept placement.</p>
+            <div class="ar-scene">
+              <div class="forest-bg">Realistic Forest Background</div>
+              <div class="ar-item">Book Model</div>
+              <div class="ar-item">Visual Overlay</div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
